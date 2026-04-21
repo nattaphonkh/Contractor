@@ -1,0 +1,20 @@
+ขั้นตอนการตั้งค่า XAMPP ให้เครื่องอื่นเข้าถึงได้
+เปิด XAMPP และ Start Services:
+เปิด XAMPP Control Panel.
+กด Start ที่ Apache และ MySQL.
+ตรวจสอบ IP Address เครื่องหลัก:
+กด Windows + R พิมพ์ cmd แล้วกด Enter.
+พิมพ์ ipconfig แล้วกด Enter, หาค่า IPv4 Address (เช่น 192.168.1.100).
+ตั้งค่า Firewall (สำคัญมาก):
+ไปที่ Windows Defender Firewall (ค้นหาใน Start Menu).
+เลือก Advanced settings > Inbound Rules > New Rule.
+เลือก Port > TCP, ใส่ Port 80 (สำหรับ Apache) และ 3306 (สำหรับ MySQL), Allow the connection, เลือก Private/Domain, ตั้งชื่อ Rule (เช่น "XAMPP Apache"). ทำซ้ำสำหรับ MySQL.
+ปรับแต่งไฟล์คอนฟิก Apache:
+ไปที่โฟลเดอร์ C:\xampp\apache\conf\extra (หรือโฟลเดอร์ติดตั้ง XAMPP ของคุณ).
+เปิดไฟล์ httpd-xampp.conf ด้วย Notepad.
+หาบรรทัดที่เกี่ยวกับ LocationMatch "/"
+เปลี่ยน Require local เป็น Require all granted หรือกำหนด IP range (เช่น Require ip 192.168.1.0/24).
+บันทึกไฟล์ แล้ว Restart Apache ใน XAMPP Control Panel.
+ให้เครื่องอื่นใช้งาน:
+เครื่องอื่นในเครือข่ายเดียวกัน ให้เปิด Browser และพิมพ์ IP Address เครื่องหลักในช่อง URL: http://[IP_Address_เครื่องแม่] (เช่น http://192.168.1.100).
+เข้าถึง http://[IP_Address_เครื่องแม่]/phpmyadmin เพื่อจัดการฐานข้อมูล. 
